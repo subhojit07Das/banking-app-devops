@@ -1,0 +1,19 @@
+# Compiled program
+src/main
+main
+*.o
+*.out
+*.exe
+
+# Build folders 
+build/
+bin/
+
+# Editor and OS files
+.vscode/
+*.swp
+.DS_Store
+
+# Debug files
+core
+*.log
