@@ -2,7 +2,7 @@
 
 A command-line bank management system written in C++17. It is also a DevOps practice project: the goal is to build, test, containerize and automate it with CI.
 
-> **Status:** work in progress. The core app works. CMake, GoogleTest, Docker and CI are still being set up.
+**Status:** work in progress. The core app, CMake build and unit tests work. Docker and CI are still being set up.
 
 ## Features
 
@@ -19,7 +19,10 @@ A command-line bank management system written in C++17. It is also a DevOps prac
 
 ```
 banking-app-devops/
-├── CMakeLists.txt        # build configuration (in progress)
+├── .github/
+│   └── workflows/
+│       └── ci.yml        # CI pipeline (in progress)
+├── CMakeLists.txt        # build configuration
 ├── Dockerfile            # container build (in progress)
 ├── README.md
 ├── src/
@@ -27,7 +30,7 @@ banking-app-devops/
 │   ├── account.cpp       # BankAccount implementation
 │   └── main.cpp          # menus and user input
 └── tests/
-    └── test_bank.cpp     # GoogleTest unit tests (in progress)
+    └── test_bank.cpp     # GoogleTest unit tests
 ```
 
 ## Requirements
@@ -47,14 +50,14 @@ There is no separate dependency file. `CMakeLists.txt` downloads GoogleTest (pin
 
 ## Build and run
 
-### Quick build with g++
+Quick build with g++:
 
 ```bash
 g++ -Wall -Wextra -std=c++17 src/main.cpp src/account.cpp -Isrc -o bank_app
 ./bank_app
 ```
 
-### Build with CMake
+Build with CMake:
 
 ```bash
 mkdir -p build && cd build
@@ -78,7 +81,7 @@ Or run the test binary directly:
 ./test_bank
 ```
 
-Currently covered: initial balance, negative initial balance, deposit, withdrawal, insufficient balance, invalid (negative) deposit, and unique account numbers.
+Currently covered (14 tests): initial balance, negative initial balance, deposit, withdrawal, withdrawing the exact balance, insufficient balance, negative and zero deposits, negative and zero withdrawals, multiple deposits, mixed deposit and withdrawal, failed withdrawal after a successful one, and unique account numbers.
 
 ## Design notes
 
@@ -98,10 +101,10 @@ Currently covered: initial balance, negative initial balance, deposit, withdrawa
 
 - [x] Core account features
 - [x] Split code into `account.h` / `account.cpp` / `main.cpp`
-- [ ] Finish CMake setup
-- [ ] Complete GoogleTest unit tests
-- [ ] Dockerfile (build and run in a container)
+- [x] CMake setup (app, tests, GoogleTest via FetchContent, ctest)
+- [ ] Complete GoogleTest unit tests (account details and transaction history)
 - [ ] CI pipeline (build and test on every push)
+- [ ] Dockerfile (build and run in a container)
 - [ ] `Bank` class to manage accounts
 - [ ] Round money to 2 decimals on input
 - [ ] Optional: PIN login, file persistence, interest and loans
