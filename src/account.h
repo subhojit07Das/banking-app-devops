@@ -7,13 +7,7 @@ enum class Status { SUCCESS, FAILED, DECLINED };
 enum class Type { DEPOSIT, WITHDRAWAL };
 
 class BankAccount {
-private:
-    int accountId;
-    long accountNumber;
-    std::string accountHolder;
-    double balance;
-    std::time_t createdAt;
-
+public:
     struct Transaction {
         Type type;
         double amount;
@@ -22,6 +16,15 @@ private:
         std::string reason;
         std::time_t timestamp;
     };
+
+    const std::vector<Transaction>& getTransactions() const;
+
+private:
+    int accountId;
+    long accountNumber;
+    std::string accountHolder;
+    double balance;
+    std::time_t createdAt;
 
     std::vector<Transaction> transactions;
 
@@ -38,4 +41,5 @@ public:
     void displayUnsuccessfulTransactions() const;
     long getAccountNumber() const;
     double getBalance() const;
+    std::string getAccountHolder() const;
 };

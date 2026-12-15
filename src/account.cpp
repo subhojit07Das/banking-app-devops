@@ -131,3 +131,11 @@ long BankAccount::getAccountNumber() const {
 double BankAccount::getBalance() const {
     return balance;
 }
+
+string BankAccount::getAccountHolder() const {
+    return accountHolder;
+}
+
+const std::vector<BankAccount::Transaction>& BankAccount::getTransactions() const {
+    return transactions;
+}
