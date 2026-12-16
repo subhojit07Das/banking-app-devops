@@ -133,7 +133,7 @@ GitHub Actions runs on every push and pull request, with two jobs:
 - [x] CI pipeline (build and test on every push)
 - [x] Dockerfile with multi-stage build
 - [x] Image published to Docker Hub (manual push)
-- [ ] Publish the image automatically from CI
+- [x] Publish the image automatically from CI
 - [ ] Logging and monitoring
 - [ ] `Bank` class to manage accounts
 - [ ] Round money to 2 decimals on input
