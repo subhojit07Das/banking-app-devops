@@ -34,3 +34,24 @@ jobs:
 
         - name: Build Docker image
           run: docker build -t bank-app .
+
+    publish-image:
+      needs: [build-and-test, docker-build]
+      if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+      runs-on: ubuntu-latest
+      steps:
+        - name: Get the code
+          uses: actions/checkout@v4
+        
+        - name: Log in to Docker Hub
+          env:
+            DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+            DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          run: echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          
+        - name: Build image with tags
+          run: docker build -t subhojit07das/bank-app:latest -t subhojit07das/bank-app:${{ github.sha }}
+          
+        - name: Push image
+          run: docker push --all-tags subhojit07das/bank-app
+          
