@@ -6,22 +6,31 @@ on:
 
 jobs:
     build-and-test:
-        runs-on: ubuntu-latest
-        steps:
-          - name: Get the code
-            uses: actions/checkout@v4
+      runs-on: ubuntu-latest
+      steps:
+        - name: Get the code
+          uses: actions/checkout@v4
 
-          - name: Configure build folder
-            run: mkdir build
+        - name: Configure build folder
+          run: mkdir build
 
-          - name: Configure with CMake
-            run: cmake ..
-            working-directory: build
+        - name: Configure with CMake
+          run: cmake ..
+          working-directory: build
 
-          - name: Build
-            run: make
-            working-directory: build
+        - name: Build
+          run: make
+          working-directory: build
 
-          - name: Run tests
-            run: ctest --output-on-failure
-            working-directory: build
+        - name: Run tests
+          run: ctest --output-on-failure
+          working-directory: build
+
+    docker-build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Get the code
+          uses: actions/checkout@v4
+
+        - name: Build Docker image
+          run: docker build -t bank-app .
