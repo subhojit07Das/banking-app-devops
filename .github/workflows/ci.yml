@@ -9,7 +9,7 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: Get the code
-          uses: actions/checkout@v4
+          uses: actions/checkout@v6
 
         - name: Configure build folder
           run: mkdir build
@@ -30,7 +30,7 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: Get the code
-          uses: actions/checkout@v4
+          uses: actions/checkout@v6
 
         - name: Build Docker image
           run: docker build -t bank-app .
@@ -41,7 +41,7 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: Get the code
-          uses: actions/checkout@v4
+          uses: actions/checkout@v6
 
         - name: Log in to Docker Hub
           env:
