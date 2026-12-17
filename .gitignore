@@ -4,6 +4,7 @@ main
 *.o
 *.out
 *.exe
+bank_app
 
 # Build folders 
 build/
