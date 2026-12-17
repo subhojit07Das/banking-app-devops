@@ -161,3 +161,48 @@ TEST(BankAccountTest, HistoryRecordsBalanceAfterEachTransaction) {
     EXPECT_DOUBLE_EQ(acc.getTransactions()[1].balanceAfter, 1100);
     EXPECT_DOUBLE_EQ(acc.getTransactions()[2].balanceAfter, 1600);
 }
+
+TEST(BankAccountTest, NewAccountHasNoPin) {
+    BankAccount acc("Alice", 100);
+    EXPECT_FALSE(acc.hasPin());
+}
+
+TEST(BankAccountTest, SetValidPinSucceeds) {
+    BankAccount acc("Alice", 100);
+    EXPECT_TRUE(acc.setPin("1234"));
+    EXPECT_TRUE(acc.hasPin());
+}
+
+TEST(BankAccountTest, CheckPinAcceptsCorrectPinAndRejectsWrongPin) {
+    BankAccount acc("Alice", 100);
+    EXPECT_TRUE(acc.setPin("1234"));
+    EXPECT_TRUE(acc.checkPin("1234"));
+    EXPECT_FALSE(acc.checkPin("0000"));
+}
+
+TEST(BankAccountTest, CheckPinRejectsEmptyAttemptWhenNoPinSet) {
+    BankAccount acc("Alice", 100);
+    EXPECT_FALSE(acc.checkPin(""));
+}
+
+TEST(BankAccountTest, SetPinWithWrongLengthIsRejected) {
+    BankAccount acc("Alice", 100);
+    EXPECT_FALSE(acc.setPin("123456"));
+    EXPECT_FALSE(acc.checkPin("123456"));
+}
+
+TEST(BankAccountTest, SetPinWithNonDigitsIsRejected) {
+    BankAccount acc("Alice", 100);
+    EXPECT_FALSE(acc.setPin("12a4"));
+    EXPECT_FALSE(acc.checkPin("12a4"));
+}
+
+TEST(BankAccountTest, SecondSetPinIsRejectedAndOriginalPinStillWorks) {
+    BankAccount acc("Alice", 100);
+    EXPECT_TRUE(acc.setPin("2222"));
+    EXPECT_TRUE(acc.checkPin("2222"));
+    EXPECT_FALSE(acc.setPin("1111"));
+    EXPECT_FALSE(acc.checkPin("1111"));
+    EXPECT_TRUE(acc.checkPin("2222"));
+}
+

@@ -25,6 +25,8 @@ private:
     std::string accountHolder;
     double balance;
     std::time_t createdAt;
+    std::string pin;
+    bool pinSet = false;
 
     std::vector<Transaction> transactions;
 
@@ -42,4 +44,7 @@ public:
     long getAccountNumber() const;
     double getBalance() const;
     std::string getAccountHolder() const;
+    bool hasPin() const;
+    bool setPin(const std::string& newPin);
+    bool checkPin(const std::string& attempt) const;
 };

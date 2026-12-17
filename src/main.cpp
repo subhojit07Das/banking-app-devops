@@ -83,6 +83,14 @@ bool readAccountNumber(long& accountNumber) {
     return false;
 }
 
+bool readPin(const string& prompt, string& pin) {
+    cout << prompt;
+    if (!getline(cin, pin)) {
+        return false;
+    }
+    return true;
+}
+
 void account_transaction(BankAccount* acc) {
     while (true) {
         string choice;
@@ -141,7 +149,7 @@ int main() {
         cout << "Welcome to XYZ Bank" << '\n';
         
         string choice;
-        cout << "1) Create Account \n2) Display Account \n3) Login to Account \n0) Exit" << '\n';
+        cout << "1) Create Account \n2) Display Account \n3) Login to Account \n4) Set PIN \n0) Exit" << '\n';
         cout << "Please select from the above: ";
         if (!getline(cin, choice)) {
             break;
@@ -205,7 +213,30 @@ int main() {
                 else {
                     BankAccount* acc = findAccount(accounts, accountNumber);
                     if (acc) {
-                        account_transaction(acc);
+                        if (!acc->hasPin()) {
+                            cout << "No PIN set. Use option 4 to set one first." << '\n';
+                        }
+                        else {
+                            int counter = 3;
+                            while (counter > 0) {
+                                string attempt;
+                                if (!readPin("Enter PIN: ", attempt)) {
+                                    return 0;
+                                }
+
+                                if (acc->checkPin(attempt)) {
+                                    cout << "Login Successful" << '\n';
+                                    account_transaction(acc);
+                                    break;
+                                }
+
+                                --counter;
+                                cout << "Incorrect PIN! Attempt Left: " << counter << '\n';
+                                if (counter == 0) {
+                                    cout << "ATM PIN tries exceeded." << '\n';
+                                }
+                            }
+                        }
                     } 
                     else {
                         cout << "Account not found.\n";
@@ -217,6 +248,49 @@ int main() {
             }
             
         }
+        else if (choice == "4") {
+            cout << " -------- PIN Setup -------- " << '\n';
+            long accountNumber;
+            cout << "Enter account number: ";
+            if(readAccountNumber(accountNumber)) {
+                if(accounts.empty()) {
+                    cout << "No accounts available." << '\n';
+                }
+                else {
+                    BankAccount* acc = findAccount(accounts, accountNumber);
+                    if (acc) {
+                        if (acc->hasPin()) {
+                            cout << "PIN is already set for this account." << '\n';
+                        }
+                        else {
+                            string firstPin, confirmPin;
+                            if (!readPin("Create PIN: ", firstPin)) {
+                                return 0;
+                            }
+                        
+                            if (!readPin("Confirm PIN: ", confirmPin)) {
+                                return 0;
+                            }
+                        
+                            if (firstPin != confirmPin) {
+                                cout << "PINs do not match." << '\n';
+                            }
+                            else {
+                                acc->setPin(firstPin);
+                            }
+                        }
+                    }
+                    else {
+                        cout << "Account not found.\n";
+                    }
+                }
+            }
+
+            else {
+                return 0;
+            }
+        }
+
         else {
             cout << "Invalid option selected. Please try again!" << '\n';
             continue;

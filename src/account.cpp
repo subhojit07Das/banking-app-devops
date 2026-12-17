@@ -1,6 +1,7 @@
 #include "account.h"
 #include <iostream>
 #include <iomanip>
+#include <cctype>
 
 using namespace std;
 
@@ -132,10 +133,45 @@ double BankAccount::getBalance() const {
     return balance;
 }
 
+bool BankAccount::hasPin() const {
+    return pinSet;
+}
+
 string BankAccount::getAccountHolder() const {
     return accountHolder;
 }
 
 const std::vector<BankAccount::Transaction>& BankAccount::getTransactions() const {
     return transactions;
+}
+
+bool BankAccount::checkPin(const string& attempt) const {
+    if (pinSet == true && attempt == pin) {
+        return true;
+    }
+    return false;
+}
+
+bool BankAccount::setPin(const string& newPin) {
+    if (pinSet) {
+        cout << "Pin is already created." << '\n';
+        return false;
+    }
+
+    if (newPin.length() != 4) {
+        cout << "Please create the PIN with 4 digits long." << '\n';
+        return false;
+    } 
+
+    for (unsigned char c : newPin) {
+        if (!isdigit(c)) {
+            cout << "Please create pin with 4 digits." << '\n';
+            return false;
+        }
+    }
+
+    pin = newPin;
+    pinSet = true;
+    cout << "Pin set successfully." << '\n';
+    return true;
 }
