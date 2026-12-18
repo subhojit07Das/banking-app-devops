@@ -22,7 +22,9 @@ BankAccount* findAccount(vector<BankAccount>& accounts, long accountNumber) {
 bool emptyStringValidation(string& username) {
     while (true) {
         cout << "Enter your name: ";
-        getline(cin, username);
+        if (!getline(cin, username)) {
+            return false;
+        }
 
         if (username.empty()) {
             cout << "Input cannot be empty. Try again.\n";
