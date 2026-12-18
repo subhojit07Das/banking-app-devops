@@ -159,4 +159,16 @@ Numbered versions are created by hand: the image that CI built and tested gets a
 - [x] CI pipeline (build and test on every push)
 - [x] Dockerfile with multi-stage build
 - [x] Image published to Docker Hub (manual push)
-- [x]
+- [x] Publish the image automatically from CI
+- [x] PIN setup and PIN login with a 3-attempt limit
+- [x] Accept decimal amounts and reject amounts with more than 2 decimal places
+- [ ] Logging and monitoring
+- [ ] Lock the account after 3 failed PIN attempts (count inside `BankAccount`)
+- [ ] Store the PIN as a hash instead of plain text
+- [ ] PIN reset (verify the old PIN first)
+- [ ] `Bank` class to manage accounts
+- [ ] Optional: file persistence, interest and loans
+
+## License
+
+Not decided yet.
