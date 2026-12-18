@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cctype>
+#include <cmath>
 
 using namespace std;
 
@@ -69,10 +70,21 @@ void BankAccount::displayDetail() const {
     cout << "---------- END ----------" << "\n";
 }
 
+static bool hasAtMostTwoDecimals(double amount) {
+    double cents = amount * 100;
+    return fabs(cents - round(cents)) < 0.000001;
+}
+
 void BankAccount::deposit(double amount) {      
     if (amount <= 0) {
         cout << "Deposit failed: amount must be greater than 0." << '\n';
         record(Type::DEPOSIT, amount, Status::FAILED, "Invalid amount");
+        return;
+    }
+
+    if (!hasAtMostTwoDecimals(amount)) {
+        cout << "Deposit failed: amount can have at most 2 decimal places." << '\n';
+        record(Type::DEPOSIT, amount, Status::FAILED, "Too many decimal places");
         return;
     }
     balance += amount;
@@ -81,6 +93,12 @@ void BankAccount::deposit(double amount) {
 }
 
 void BankAccount::withdraw(double amount) {
+    if (!hasAtMostTwoDecimals(amount)) {
+        cout << "Withdrawal failed: amount can have at most 2 decimal places." << '\n';
+        record(Type::WITHDRAWAL, amount, Status::FAILED, "Too many decimal places");
+        return;
+    }
+
     if (amount <= 0) {
         cout << "Withdrawal failed: amount must be greater than 0." << '\n';
         record(Type::WITHDRAWAL, amount, Status::FAILED, "Invalid amount");
@@ -91,6 +109,7 @@ void BankAccount::withdraw(double amount) {
         record(Type::WITHDRAWAL, amount, Status::DECLINED, "Insufficient balance");
         return;
     }
+
     balance -= amount;
     cout << "Withdrawal successful. Balance: " << (balance) << '\n';
     record(Type::WITHDRAWAL, amount, Status::SUCCESS, "Withdrawal completed");

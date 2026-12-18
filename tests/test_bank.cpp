@@ -206,3 +206,35 @@ TEST(BankAccountTest, SecondSetPinIsRejectedAndOriginalPinStillWorks) {
     EXPECT_TRUE(acc.checkPin("2222"));
 }
 
+TEST(BankAccountTest, DepositWithMoreThanTwoDecimalsIsRejected) {
+    BankAccount acc("Alice", 100);
+    acc.deposit(10.456);
+    EXPECT_DOUBLE_EQ(acc.getBalance(), 100);
+    EXPECT_EQ(acc.getTransactions().size(), 1u);
+    EXPECT_EQ(acc.getTransactions()[0].type, Type::DEPOSIT);
+    EXPECT_EQ(acc.getTransactions()[0].status, Status::FAILED);
+}
+
+TEST(BankAccountTest, DepositWithTwoDecimalsIsAccepted) {
+    BankAccount acc("Alice", 100);
+    acc.deposit(100.45);
+    EXPECT_DOUBLE_EQ(acc.getBalance(), 200.45);
+}
+
+TEST(BankAccountTest, WithdrawWithMoreThanTwoDecimalsIsRejected) {
+    BankAccount acc("Alice", 100);
+    acc.withdraw(10.456);
+    EXPECT_DOUBLE_EQ(acc.getBalance(), 100);
+    EXPECT_EQ(acc.getTransactions().size(), 1u);
+    EXPECT_EQ(acc.getTransactions()[0].type, Type::WITHDRAWAL);
+    EXPECT_EQ(acc.getTransactions()[0].status, Status::FAILED);
+}
+
+TEST(BankAccountTest, WithdrawDecimalCheckComesBeforeBalanceCheck) {
+    BankAccount acc("Alice", 100);
+    acc.withdraw(500.456);
+    EXPECT_DOUBLE_EQ(acc.getBalance(), 100);
+    EXPECT_EQ(acc.getTransactions().size(), 1u);
+    EXPECT_EQ(acc.getTransactions()[0].type, Type::WITHDRAWAL);
+    EXPECT_EQ(acc.getTransactions()[0].status, Status::FAILED);
+}
