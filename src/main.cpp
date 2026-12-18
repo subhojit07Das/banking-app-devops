@@ -56,8 +56,8 @@ bool readAmount(double& amount) {
     while (getline(cin, line)) {
         try {
             size_t pos;
-            double value = stol(line, &pos);
-            if (pos == line.size()) {
+            double value = stod(line, &pos);
+            if (pos == line.size() && isfinite(value)) {
                 amount = value;
                 return true;
             }
