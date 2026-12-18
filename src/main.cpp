@@ -130,7 +130,6 @@ void account_transaction(BankAccount* acc) {
             acc->displayTransaction();
         }
         else if (choice == "4") {
-            cout << " -------- Unsuccessful Transactions History -------- \n";
             acc->displayUnsuccessfulTransactions();
         }
         else {
@@ -138,6 +137,37 @@ void account_transaction(BankAccount* acc) {
             continue;
         }
     }
+}
+
+bool pinAttempt(BankAccount* acc) {
+    if (!acc) {
+        cout << "Account not found.\n";
+        return false;
+    }
+
+    if (!acc->hasPin()) {
+        cout << "No PIN set. Use option 4 to set one first." << '\n';
+        return false;
+    }
+
+    int counter = 3;
+    while (counter > 0) {
+        string attempt;
+        if (!readPin("Enter PIN: ", attempt)) {
+            return false;
+        }
+
+        if (acc->checkPin(attempt)) {
+            cout << "PIN verified" << '\n';
+            return true;
+        }
+
+        --counter;
+        cout << "Incorrect PIN! Attempt Left: " << counter << '\n';
+    }
+
+    cout << "ATM PIN tries exceeded." << '\n';
+    return false;
 }
 
 int main() {
@@ -189,11 +219,8 @@ int main() {
                 cout << "Enter account number: ";
                 if(readAccountNumber(number)) {
                     BankAccount* acc = findAccount(accounts, number);
-                    if (acc) {
+                    if (pinAttempt(acc)) {
                         acc->displayDetail();
-                    }
-                    else {
-                        cout << "Account not found.\n";
                     }
                 } 
                 else {
@@ -212,41 +239,14 @@ int main() {
                 }
                 else {
                     BankAccount* acc = findAccount(accounts, accountNumber);
-                    if (acc) {
-                        if (!acc->hasPin()) {
-                            cout << "No PIN set. Use option 4 to set one first." << '\n';
-                        }
-                        else {
-                            int counter = 3;
-                            while (counter > 0) {
-                                string attempt;
-                                if (!readPin("Enter PIN: ", attempt)) {
-                                    return 0;
-                                }
-
-                                if (acc->checkPin(attempt)) {
-                                    cout << "Login Successful" << '\n';
-                                    account_transaction(acc);
-                                    break;
-                                }
-
-                                --counter;
-                                cout << "Incorrect PIN! Attempt Left: " << counter << '\n';
-                                if (counter == 0) {
-                                    cout << "ATM PIN tries exceeded." << '\n';
-                                }
-                            }
-                        }
-                    } 
-                    else {
-                        cout << "Account not found.\n";
+                    if (pinAttempt(acc)) {
+                        account_transaction(acc);
                     }
                 }
             }
             else {
                 return 0;
             }
-            
         }
         else if (choice == "4") {
             cout << " -------- PIN Setup -------- " << '\n';
@@ -290,7 +290,6 @@ int main() {
                 return 0;
             }
         }
-
         else {
             cout << "Invalid option selected. Please try again!" << '\n';
             continue;
